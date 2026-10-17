@@ -15,7 +15,7 @@ proc opcion {nombre porDefecto} {
     return $porDefecto
 }
 
-set ::SALIDA [opcion YK_SALIDA {C:/Users/Antxiko/Documents/DES_ASM/YIEARKUNGFU_DISAM/work/omsx_nombres}]
+set ::SALIDA [opcion YK_SALIDA {C:/Users/Antxiko/Documents/DES_ASM/desensamblados/YIEARKUNGFU_DISAM/work/omsx_nombres}]
 file mkdir $::SALIDA
 set LOG [open "$::SALIDA/nombres.log" w]
 proc say {m} { global LOG; puts $LOG "\[[format %8.2f [machine_info time]]\] $m"; flush $LOG }

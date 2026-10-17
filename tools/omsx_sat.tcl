@@ -20,7 +20,7 @@ proc opcion {nombre porDefecto} {
     return $porDefecto
 }
 
-set ::SALIDA [opcion YK_SALIDA {C:/Users/Antxiko/Documents/DES_ASM/YIEARKUNGFU_DISAM/work/omsx_sat}]
+set ::SALIDA [opcion YK_SALIDA {C:/Users/Antxiko/Documents/DES_ASM/desensamblados/YIEARKUNGFU_DISAM/work/omsx_sat}]
 file mkdir $::SALIDA
 set ::SEG [expr {[opcion YK_SEG 150]}]
 

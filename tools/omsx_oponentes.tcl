@@ -14,7 +14,7 @@
 #       -cart yiear.rom -script tools/omsx_oponentes.tcl
 
 proc opcion {n d} { global env; if {[info exists env($n)]} { return $env($n) }; return $d }
-set ::SALIDA [opcion YK_SALIDA {C:/Users/Antxiko/Documents/DES_ASM/YIEARKUNGFU_DISAM/work/omsx_oponentes}]
+set ::SALIDA [opcion YK_SALIDA {C:/Users/Antxiko/Documents/DES_ASM/desensamblados/YIEARKUNGFU_DISAM/work/omsx_oponentes}]
 file mkdir $::SALIDA
 set LOG [open "$::SALIDA/oponentes.log" w]
 proc say {m} { global LOG; puts $LOG "\[[format %8.2f [machine_info time]]\] $m"; flush $LOG }
