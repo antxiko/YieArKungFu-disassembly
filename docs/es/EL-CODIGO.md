@@ -122,3 +122,30 @@ octava cada vez.
 todo el juego— la melodía se toca sin más. Pero desde dentro del propio motor se
 entra con D = 1, y entonces 0x7BF3 compara con la que ya suena en ese canal y
 **no la pisa** si la de ahora es igual o más alta.
+
+## Código compartido con otros cartuchos de Konami
+
+Este desensamblado se ha comparado, instrucción por instrucción, con
+todos los demás de Konami de la serie. Cuenta un bloque cuando las
+mismas instrucciones, al menos seis desde una etiqueta hasta su `ret`
+o su salto sin condición, están en los dos cartuchos; las direcciones
+no se miran, porque cambian de un cartucho a otro. De los otros 57,
+**52** tienen al menos un bloque en común con este; estos son los
+que más comparten:
+
+| Cartucho | Bloques | Instrucciones | Por ejemplo (aquí = allí) |
+|---|---:|---:|---|
+| [Yie Ar Kung-Fu II](https://antxiko.github.io/YieArKungFu2-disassembly/es/) | 35 | 370 | `lee_el_teclado` (0x453F) = `lee_las_filas_7_y_8_del_teclado` |
+| [Sky Jaguar](https://antxiko.github.io/SkyJaguar-disassembly/es/) | 26 | 356 | `un_cuadro_de_juego` (0x407B) = `PASO_DE_ESTADO` |
+| [The Goonies](https://antxiko.github.io/Goonies-disassembly/es/) | 21 | 208 | `dibuja_la_lista` (0x449E) = `pinta_guion` |
+| [Knightmare](https://antxiko.github.io/Knightmare-disassembly/es/) | 19 | 206 | `interrupcion` (0x4043) = `cada_cuadro` |
+| [Mopi Ranger](https://antxiko.github.io/MopiRanger-disassembly/es/) | 18 | 247 | `suma_a_la_puntuacion` (0x4319) = `suma_al_marcador` |
+| [Hyper Sports 3](https://antxiko.github.io/HyperSports3-disassembly/es/) | 17 | 205 | `lee_el_teclado` (0x453F) = `teclado_del_jugador_1` |
+| [Konami's Ping Pong](https://antxiko.github.io/KonamisPingPong-disassembly/es/) | 17 | 185 | `lee_el_teclado` (0x453F) = `lee_teclado_1` |
+| [Road Fighter](https://antxiko.github.io/RoadFighter-disassembly/es/) | 17 | 162 | `dibuja_la_lista` (0x449E) = `escribe_rotulo` |
+| [Hyper Sports 2](https://antxiko.github.io/HyperSports2-disassembly/es/) | 16 | 217 | `empieza_tapando` (0x43AC) = `PINTA_CIFRAS_SIN_CEROS` |
+| [Konami’s Soccer](https://antxiko.github.io/KonamisSoccer-disassembly/es/) | 16 | 165 | `dibuja_la_lista` (0x449E) = `escribe_un_rotulo` |
+
+La matriz entera, los 58 cartuchos entre sí, está en
+[Las rutinas](https://antxiko.github.io/MSX-disassembly-database/es/LAS-RUTINAS.html) de la base de datos de la
+serie, con el método y el programa que la mide.
