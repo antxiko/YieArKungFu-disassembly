@@ -61,13 +61,13 @@ intérpretes que corre el Z80, y están comprobadas contra la VRAM de openMSX co
 
 | | |
 |---|---|
-| [Empezar](docs/es/EMPEZAR.md) | qué hace falta y qué hace cada orden |
+| [Empezar](docs/es/POR-DENTRO.md) | qué hace falta y qué hace cada orden |
 | [El juego](docs/es/EL-JUEGO.md) | los cinco oponentes, los cinco golpes y lo que vale cada uno |
-| [El cartucho](docs/es/EL-CARTUCHO.md) | la cabecera, los dos intérpretes de dibujo y el alfabeto que no es ASCII |
-| [El código](docs/es/EL-CODIGO.md) | todo dentro de la interrupción, las recetas de pose y el motor de sonido |
-| [Hallazgos](docs/es/HALLAZGOS.md) | las dos compilaciones cotejadas, la prueba del 0x78 y el salto a media instrucción |
-| [En el emulador](docs/es/EN-EL-EMULADOR.md) | cómo se comprueban los dibujos contra la VRAM de verdad |
-| [Preguntas abiertas](docs/es/PREGUNTAS-ABIERTAS.md) | lo que no está resuelto |
+| [El cartucho](docs/es/POR-DENTRO.md) | la cabecera, los dos intérpretes de dibujo y el alfabeto que no es ASCII |
+| [El código](docs/es/POR-DENTRO.md) | todo dentro de la interrupción, las recetas de pose y el motor de sonido |
+| [Hallazgos](docs/es/CURIOSIDADES.md) | las dos compilaciones cotejadas, la prueba del 0x78 y el salto a media instrucción |
+| [En el emulador](docs/es/POR-DENTRO.md) | cómo se comprueban los dibujos contra la VRAM de verdad |
+| [Preguntas abiertas](docs/es/CURIOSIDADES.md) | lo que no está resuelto |
 
 ## Lo que más llama la atención
 

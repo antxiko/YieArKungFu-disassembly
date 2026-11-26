@@ -1,9 +1,11 @@
-# Findings
+# Curiosities
+
+## Findings
 
 Everything here is measured against the binary. Where there is a number, there
 is a tool in the repository that produces it.
 
-## The two builds are the same program
+### The two builds are the same program
 
 Byte for byte, the easy build and the hard one differ in **15,618 of 16,384
 bytes**, 95.3%. That number is worth nothing: both are **relocated**, and one
@@ -18,7 +20,7 @@ share **3,798 of the easy build's 3,917** instructions, **97.0%**.
 The constants that are **not** masked are what confirms the result: a RAM
 address like 0xE000 or a value like 0x0080 does not shift, and they still match.
 
-## What actually changes: a fixed mask that becomes variable
+### What actually changes: a fixed mask that becomes variable
 
 The easy build lets one frame in 64 and one in 32 through with masks written
 into the code:
@@ -57,7 +59,7 @@ easy build are three inline `cp`s — 0x86, 0x7C, 0x73 — come out into a
 three-byte table in the hard one, `72 7C 86`, with the first changed from 0x73
 to 0x72.
 
-## Only one of the two carries Konami's hidden mark
+### Only one of the two carries Konami's hidden mark
 
 Konami hid its catalogue number and the title in katakana at the end of many
 cartridges; **Manuel Pazos**
@@ -77,7 +79,7 @@ because its alphabet starts A at tile 0x21.
 What that says about which came first, or where either came from, **the binary
 does not tell**, and it is not assumed here.
 
-## The temple backdrop is in the name table
+### The temple backdrop is in the name table
 
 Of the cartridge's fourteen long scripts, **only one writes at 0x3800**: the one
 at 0x5DA4. And what it puts there, in 327 bytes, is the whole temple — the
@@ -87,7 +89,7 @@ floor.
 It is the only long script that goes to neither patterns nor colour. The other
 thirteen fill the pattern and colour tables with the tiles this one uses.
 
-## The tables that looked like five stages are the five opponents
+### The tables that looked like five stages are the five opponents
 
 The tables at 0x4B9C and 0x4BA6 give a pattern script and a colour script per
 value of 0xE054, and they are drawn while the screen is being built, so they look
@@ -104,7 +106,7 @@ like five different backdrops. They are not, and three measurements say so:
    backdrop does not need a mirrored version; a fighter who can face both ways
    does.
 
-## The 0x78 proof
+### The 0x78 proof
 
 The MSX cannot mirror a sprite or a tile, so a fighter who faces both ways needs
 both versions stored.
@@ -122,7 +124,7 @@ turn the cartridge does `pop de / ld hl,00800h / add hl,de / ex de,hl / pop hl`,
 which adds 0x800 to the destination and recovers the starting HL, so all three
 thirds get the same mirrored copy of 0x2880.
 
-## The same twelve-byte caption, two different prizes
+### The same twelve-byte caption, two different prizes
 
 The list at 0x47CC reads **PERFECT 3000** and is drawn on row 16 column 10
 through the normal door, 0x449E, which reads its first two bytes as a VRAM
@@ -136,7 +138,7 @@ VRAM 0x3892, which is the ninth letter: where it said 3 it now says 5.
 The caption now reads **PERFECT 5000**, and what is added is 0x5000 in BCD.
 Twelve bytes of text for two prizes.
 
-## Each of the fighter's figures carries its destination in front
+### Each of the fighter's figures carries its destination in front
 
 The thirteen scripts from 0x596F to 0x5D02 run back to back without a single
 dead byte, but the table at 0x4CF0 does not point at the start of each one: it
@@ -156,7 +158,7 @@ A count proves it: **twenty-four** of the words in the recipe block
 0x50A6–0x5254 equal exactly one of those thirteen addresses minus two, and
 **none** equals one of the thirteen in the table.
 
-## One entry too many put 178 bytes of rubbish in the listing
+### One entry too many put 178 bytes of rubbish in the listing
 
 The rule for how many entries a pointer table has — read words while they land
 inside the cartridge — gives **six** for the one at 0x6B4B. There are **five**:
@@ -168,7 +170,7 @@ five of those. And the proof that the table ends at 0x6B55 is that **0x4182 does
 `call 0x6b55`** and 0x42E6 a `jp 0x6b55`: code that is called by name starts
 there.
 
-## A jump that lands inside another instruction
+### A jump that lands inside another instruction
 
 The `jr z` at 0x4625 has the bytes `28 08`, displacement 8, and jumps to
 **0x462F**. And 0x462F is not the start of any instruction: it is the **third
@@ -185,7 +187,7 @@ byte of an address doing duty as a filler instruction, and two bytes saved.
 That this is so and not a tracing slip is settled by the displacement: it is
 **0x08 and not 0x09**, which is what landing cleanly on 0x4630 would need.
 
-## The randomness is a ten-byte register with a fixed seed
+### The randomness is a ten-byte register with a fixed seed
 
 0x6D2C runs a **ten-byte** shift register, 0xE135 to 0xE13E: it takes the bit off
 the top of 0xE13E with `srl`, drags it through the nine below with `rr` and feeds
@@ -197,7 +199,7 @@ The seed is the ten bytes 0x5295 copies when the round starts, and there are
 not repeat but does not depend on anything outside either: the same play gives
 the same match, which is exactly what you need to be able to check it.
 
-## Three pieces of code nothing reaches
+### Three pieces of code nothing reaches
 
 Twenty-six bytes at 0x73B3, three at 0x73DF and eight at 0x74AE decode as
 coherent Z80 code — the first is `call 0x7399 / ld hl,0e003h / ld a,(0e165h)…`.
@@ -208,7 +210,7 @@ listing, and no address falls inside.
 In front of all three there is a jump that steps over them. The one at 0x73B1 is
 a `jr` of 0x48 that lands at 0x73FB, clearing all twenty-six bytes in one go.
 
-## Two inherited comments the binary contradicted
+### Two inherited comments the binary contradicted
 
 Commenting turns up mistakes that are already written down. Two that came out on
 this pass:
@@ -221,3 +223,79 @@ this pass:
   adds it into the **first** byte of each sprite, which on the TMS9918 is the Y.
   It also fits with the jump curve adding into it and with its resting value
   being 0x87, that is 135, the floor line.
+
+## Open questions
+
+What is **not** settled. It is here to be seen, not to pad anything out.
+
+### The short pose blocks
+
+Each opponent's pose table alternates: the **even** entries point at a long
+block that carries a figure — its height, its width and its tiles, compressed —
+and the **odd** ones at a block of exactly seven bytes that carries no figure at
+all. Seven bytes is four hit boxes, a column and a row, and one byte left over.
+The reading of that last byte is **not settled**.
+
+The consequence is measurable. Of thirteen name-table dumps taken from a real
+machine, ten reproduce a pose computed from the ROM tile for tile. The other
+three show figures built from tiles the long blocks never name — 0x27, 0x30,
+0x35 to 0x3A — so something else is placing them, and the short blocks are the
+obvious suspect.
+
+### Which of the two builds came first
+
+What is known is measured: they share 97.0% of their instructions, differ in five
+constants and in two masks the hard build makes variable, and **only the hard one
+carries Konami's hidden mark**, while the easy one has the title in Latin ASCII
+in that same gap.
+
+What is **not** known is what any of that means. The binary says what the code
+does, not who published it or in what order. Venturing that one is original and
+the other a modification, or the other way round, would be a guess, and there is
+nothing inside the cartridge to hold it up.
+
+### What exactly 0xE056 is
+
+It turns up in six places as the index of four-entry tables: the random
+generator's seeds (0x52C5), the per-opponent thresholds (0x4729 and 0x743A), the
+delays (0x746B and 0x7592) and the hard build's variable mask. Everything points
+to it being the **difficulty level** or the lap, but where it gets written with a
+value that would confirm it has not been found.
+
+It is the same trap that has cost dear in other disassemblies: knowing who
+**reads** a variable is not enough; you have to see who **writes** it and with
+what.
+
+### How many poses each opponent has
+
+The five pose tables have eighteen entries — twenty for the fifth — and the
+blocks they point at alternate long-short: the even indices give one of between
+eleven and twenty-seven bytes and the odd ones give seven flat. Nine pairs, with
+the last block eating whatever is left.
+
+What each pair is exactly — a pose and its variant, or the body and the weapon —
+is not settled. It needs all of them drawn and looked at.
+
+### The fifteen bytes at 0x595A that nothing reads
+
+The block at 0x595A is twenty bytes: five sprite attribute entries, all five
+`E0 00 00 00`. But the `ldir` at 0x594C copies **only five** of those twenty,
+and that is enough, because 0x5942 has just zeroed the 0x80 destination bytes.
+
+`apunta_a.py` confirms that no other address in the cartridge falls inside the
+block. So the last fifteen are read by nothing. Whether they are leftovers from
+an earlier version or room set aside on purpose, the binary does not say.
+
+### The two bytes at 0x564C
+
+Two bytes, `00 76`, between the `jp` at 0x5649 and the script at 0x564E. No
+pointer anywhere in the ROM falls in them and the script does not start there,
+because 0x5635 loads 0x564E. They are declared as leftovers, which is what the
+measurement supports.
+
+### What the tiles at 0x6C15 and 0x6C1A draw
+
+Ten tiles in two runs of five — 0x67, 0x64, 0x65, 0x66, 0x63 and 0x6B, 0x68,
+0x69, 0x6A, 0x63 — that 0x6BA5 uses to draw the energy bar depending on whether
+there is a lot left or little. **When** each run is used is known; what each tile
+draws exactly can be seen, but has not been tied to a meaning.

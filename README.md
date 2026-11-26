@@ -61,13 +61,13 @@ bytes.
 
 | | |
 |---|---|
-| [Getting started](docs/GETTING-STARTED.md) | what you need and what each command does |
+| [Getting started](docs/UNDER-THE-HOOD.md) | what you need and what each command does |
 | [The game](docs/THE-GAME.md) | the five opponents, the five strikes and what each is worth |
-| [The cartridge](docs/THE-CARTRIDGE.md) | the header, the two drawing interpreters and the alphabet that is not ASCII |
-| [The code](docs/THE-CODE.md) | everything inside the interrupt, the pose recipes and the sound engine |
-| [Findings](docs/FINDINGS.md) | the two builds collated, the 0x78 proof and the jump into mid-instruction |
-| [In the emulator](docs/IN-THE-EMULATOR.md) | how the drawings are checked against the real VRAM |
-| [Open questions](docs/OPEN-QUESTIONS.md) | what is not settled |
+| [The cartridge](docs/UNDER-THE-HOOD.md) | the header, the two drawing interpreters and the alphabet that is not ASCII |
+| [The code](docs/UNDER-THE-HOOD.md) | everything inside the interrupt, the pose recipes and the sound engine |
+| [Findings](docs/CURIOSITIES.md) | the two builds collated, the 0x78 proof and the jump into mid-instruction |
+| [In the emulator](docs/UNDER-THE-HOOD.md) | how the drawings are checked against the real VRAM |
+| [Open questions](docs/CURIOSITIES.md) | what is not settled |
 
 ## What stands out most
 

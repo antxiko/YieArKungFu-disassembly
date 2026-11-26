@@ -194,14 +194,8 @@ class TestListado(unittest.TestCase):
 class TestWeb(unittest.TestCase):
     """La web es bilingue y se genera: lo que se vigila es que no se separe."""
 
-    PAGINAS = [("GETTING-STARTED.md", "EMPEZAR.md"),
-               ("THE-GAME.md", "EL-JUEGO.md"),
-               ("THE-CARTRIDGE.md", "EL-CARTUCHO.md"),
-               ("THE-CODE.md", "EL-CODIGO.md"),
-               ("FINDINGS.md", "HALLAZGOS.md"),
-               ("IN-THE-EMULATOR.md", "EN-EL-EMULADOR.md"),
-               ("OPEN-QUESTIONS.md", "PREGUNTAS-ABIERTAS.md")]
-    PUEDEN_COMPARAR = ("FINDINGS.md", "HALLAZGOS.md")
+    PAGINAS = [('THE-GAME.md', 'EL-JUEGO.md'), ('THE-PICTURES.md', 'LAS-IMAGENES.md'), ('THE-MUSIC.md', 'LA-MUSICA.md'), ('CURIOSITIES.md', 'CURIOSIDADES.md'), ('UNDER-THE-HOOD.md', 'POR-DENTRO.md'), ('THE-BUILDS.md', 'LAS-COMPILACIONES.md')]
+    PUEDEN_COMPARAR = ("FINDINGS.md", "HALLAZGOS.md", "CURIOSITIES.md", "CURIOSIDADES.md")
 
     def test_cada_pagina_tiene_su_pareja_en_el_otro_idioma(self):
         for en, es in self.PAGINAS:
@@ -222,7 +216,7 @@ class TestWeb(unittest.TestCase):
                                      "%s nombra %s" % (fn, juego))
 
     def test_las_herramientas_de_la_web_no_hablan_de_otro_juego(self):
-        for fn in ("make_web.py", "md2html.py", "pantallas.py"):
+        for fn in ("contenido_web.py", "contenido_web.py", "pantallas.py"):
             with open(os.path.join(RAIZ, "tools", fn), encoding="utf-8") as f:
                 texto = f.read()
             for juego in OTROS_JUEGOS:
@@ -230,7 +224,7 @@ class TestWeb(unittest.TestCase):
                                  % (fn, juego))
 
     def test_la_portada_publica_las_cifras_del_arbol(self):
-        with open(os.path.join(RAIZ, "tools", "make_web.py"),
+        with open(os.path.join(RAIZ, "tools", "contenido_web.py"),
                   encoding="utf-8") as f:
             texto = f.read()
         traza = json.load(open(TRACE, encoding="utf-8"))
@@ -366,27 +360,27 @@ class TestImagenes(unittest.TestCase):
         for quien in ("wang", "tao", "chen", "lang", "wu"):
             fn = os.path.join(DOCS, "imagenes", "oponente_%s.png" % quien)
             self.assertTrue(os.path.exists(fn), "falta %s" % fn)
-            for pagina in ("index.html", os.path.join("es", "index.html")):
+            for pagina in ("THE-PICTURES.md", os.path.join("es", "LAS-IMAGENES.md")):
                 self.assertIn(quien.upper(),
                               _lee(os.path.join(DOCS, pagina)),
                               "%s no sale en %s" % (quien, pagina))
 
     def test_lo_que_falta_de_los_oponentes_esta_dicho(self):
         """Los bloques cortos no estan descifrados, y eso se publica."""
-        for pagina, marca in (("OPEN-QUESTIONS.md", "seven bytes"),
-                              (os.path.join("es", "PREGUNTAS-ABIERTAS.md"),
+        for pagina, marca in (("CURIOSITIES.md", "seven bytes"),
+                              (os.path.join("es", "CURIOSIDADES.md"),
                                "siete bytes")):
             self.assertIn(marca, _lee(os.path.join(DOCS, pagina)),
                           "%s no dice lo que falta" % pagina)
 
     def test_las_dos_versiones_salen_en_la_portada(self):
         """Que hay dos cartuchos distintos tiene que verse, no deducirse."""
-        for pagina, marca in (("index.html", "THE TWO BUILDS"),
-                              (os.path.join("es", "index.html"),
+        for pagina, marca in (("THE-BUILDS.md", "THE TWO BUILDS"),
+                              (os.path.join("es", "LAS-COMPILACIONES.md"),
                                "LAS DOS COMPILACIONES")):
             texto = _lee(os.path.join(DOCS, pagina))
             self.assertIn(marca, texto, "%s no explica las dos" % pagina)
-            self.assertIn("#builds", texto,
+            self.assertIn("THE-BUILDS", _lee(os.path.join(RAIZ, "tools", "contenido_web.py")),
                           "%s no lleva el enlace en el menu" % pagina)
 
     def test_ya_no_se_publica_la_hoja_cruda_de_sprites(self):

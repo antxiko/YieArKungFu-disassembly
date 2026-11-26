@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La música · Yie Ar Kung-Fu (Konami, 1985)</title>
+<title>{{ page.title }} — Yie Ar Kung-Fu (Konami, 1985)</title>
 <style>
 :root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
   --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
@@ -82,41 +82,6 @@ footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
 .galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
 audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
 </style>
-<div class="w"><nav class="top"><a href="index.html">Portada</a><a href="EMPEZAR.html">Empezar</a><a href="EL-JUEGO.html">El juego</a><a href="EL-CARTUCHO.html">El cartucho</a><a href="EL-CODIGO.html">El código</a><a href="LA-MUSICA.html" style=color:var(--tinta)>La música</a><a href="HALLAZGOS.html">Hallazgos</a><a href="EN-EL-EMULADOR.html">En el emulador</a><a href="PREGUNTAS-ABIERTAS.html">Preguntas abiertas</a><a href="../THE-MUSIC.html" style="margin-left:auto;color:var(--oro)">English</a></nav>
-<h1 id="la-musica">La música</h1>
-<p>Todo lo que suena aquí sale de ejecutar el motor de sonido del cartucho (<code>un_cuadro_de_sonido</code>, 0x7C5C, y <code>pon_la_melodia</code>, 0x7BCC, que le reparte los canales; lo llama la interrupción) en un Z80 emulado, cuadro a cuadro y a 60 por segundo, igual que lo llama el juego. Lo que el motor escribe en el PSG pasa a sonido con un AY-3-8910 (<code>tools/musica.py</code>). Cada MP3 es la pieza entera hasta donde vuelve a empezar, más 8 segundos de la vuelta apagándose; las que no se repiten acaban donde acaba el motor.</p>
-<h2 id="cotejado-con-openmsx">Cotejado con openMSX</h2>
-<p>Las escrituras al PSG se han comparado cuadro a cuadro con las de openMSX (C-BIOS MSX1 japonés). En todos los cuadros el PSG queda igual:</p>
-<ul><li>la música del combate (0x88), tal como el juego la pide, sus primeros 361 y 957 cuadros;</li><li>el final de la partida (0x8F) entero, 175 cuadros, y la caída (0x8A) entera, 177, pedidas a la fuerza.</li></ul>
-<p>El timbre no está cotejado: es el de un AY-3-8910 de manual, no una grabación del emulador. Las sondas están en <code>tools/omsx_psg.tcl</code> y <code>tools/coteja_psg.py</code>.</p>
-<h2 id="como-se-pide-una-pieza">Cómo se pide una pieza</h2>
-<p><code>pon_la_melodia</code> recibe el número en A, sin mirar prioridad. Los números bajos son efectos y del 0x88 en adelante hay música. Cada canal ocupa doce bytes desde 0xE018 y 0xE03C guarda la copia del mezclador del PSG, que el arranque deja en 0xB8. Las pistas «de la tabla» están en la tabla de pistas pero ninguna rutina las pide con un <code>ld a</code>. Hay tres piezas cotejadas con openMSX, la 0x88, la 0x8F y la 0x8A; las demás salen del mismo motor, pero no se ha comparado cada una.</p>
-<h2 id="las-musicas">Las músicas</h2>
-<p><b>La música del combate</b> (0x88)</p>
-<p>Lo pide <code>escena_3_arranca_la_musica</code>, <code>escena_4_el_combate</code>, <code>premio</code> y <code>apunta_el_enemigo</code>; dura 29,9 s y vuelve a empezar en el segundo 0,0.</p>
-<audio controls preload="none" src="../audio/musica_88.mp3?v=2378cd28"></audio>
-<p><b>El final de la partida</b> (0x8F)</p>
-<p>Lo pide <code>se_acabo_la_partida</code>; dura 2,9 s.</p>
-<audio controls preload="none" src="../audio/musica_8F.mp3?v=87ab3279"></audio>
-<p><b>La caída</b> (0x8A)</p>
-<p>Lo pide <code>modo_3_la_caida_si_no_2</code>; dura 3,0 s.</p>
-<audio controls preload="none" src="../audio/musica_8A.mp3?v=3d146e7b"></audio>
-<p><b>Pista 0x89 de la tabla</b> (0x89)</p>
-<p>Lo pide ninguna llamada directa: está en la tabla de pistas; dura 32,8 s y vuelve a empezar en el segundo 2,9.</p>
-<audio controls preload="none" src="../audio/musica_89.mp3?v=f30dd76b"></audio>
-<p><b>Pista 0x8B de la tabla</b> (0x8B)</p>
-<p>Lo pide ninguna llamada directa: está en la tabla de pistas; dura 34,2 s.</p>
-<audio controls preload="none" src="../audio/musica_8B.mp3?v=2c76b9b1"></audio>
-<p><b>Pista 0x8D de la tabla</b> (0x8D)</p>
-<p>Lo pide ninguna llamada directa: está en la tabla de pistas; dura 2,9 s.</p>
-<audio controls preload="none" src="../audio/musica_8D.mp3?v=1e627eec"></audio>
-<p><b>Pista 0x8E de la tabla</b> (0x8E)</p>
-<p>Lo pide ninguna llamada directa: está en la tabla de pistas; dura 2,9 s.</p>
-<audio controls preload="none" src="../audio/musica_8E.mp3?v=b6138767"></audio>
-<p><b>Pista 0x90 de la tabla</b> (0x90)</p>
-<p>Lo pide ninguna llamada directa: está en la tabla de pistas; dura 2,9 s.</p>
-<audio controls preload="none" src="../audio/musica_90.mp3?v=bc588af4"></audio>
-<p><b>Pista 0x91 de la tabla</b> (0x91)</p>
-<p>Lo pide ninguna llamada directa: está en la tabla de pistas; dura 2,9 s.</p>
-<audio controls preload="none" src="../audio/musica_91.mp3?v=8e1cbe7a"></audio>
-<footer><p><em>Yie Ar Kung-Fu</em> lo publico Konami para MSX; su numero de catalogo es RC-725 y son 16 KB. Todos los derechos sobre el juego siguen siendo de sus titulares. Este trabajo es de preservacion, estudio y documentacion, y la imagen del cartucho no se distribuye.</p></footer></div>
+<div class="w"><nav class="top"><a href="index.html"{% if page.name == "index.md" %} style=color:var(--tinta){% endif %}>Home</a><span style="opacity:.35">|</span><a href="THE-GAME.html"{% if page.name == "THE-GAME.md" %} style=color:var(--tinta){% endif %}>The game</a><a href="THE-PICTURES.html"{% if page.name == "THE-PICTURES.md" %} style=color:var(--tinta){% endif %}>What the cartridge draws</a><a href="THE-MUSIC.html"{% if page.name == "THE-MUSIC.md" %} style=color:var(--tinta){% endif %}>The music</a><span style="opacity:.35">|</span><a href="CURIOSITIES.html"{% if page.name == "CURIOSITIES.md" %} style=color:var(--tinta){% endif %}>Curiosities</a><span style="opacity:.35">|</span><a href="UNDER-THE-HOOD.html"{% if page.name == "UNDER-THE-HOOD.md" %} style=color:var(--tinta){% endif %}>Under the hood</a><a href="THE-BUILDS.html"{% if page.name == "THE-BUILDS.md" %} style=color:var(--tinta){% endif %}>The Two Builds</a><a href="es/{% case page.name %}{% when "THE-GAME.md" %}EL-JUEGO.html{% when "THE-PICTURES.md" %}LAS-IMAGENES.html{% when "THE-MUSIC.md" %}LA-MUSICA.html{% when "CURIOSITIES.md" %}CURIOSIDADES.html{% when "UNDER-THE-HOOD.md" %}POR-DENTRO.html{% when "THE-BUILDS.md" %}LAS-COMPILACIONES.html{% else %}index.html{% endcase %}" style="margin-left:auto;color:var(--oro)">Castellano</a></nav>
+{{ content }}
+<footer><p><em>Yie Ar Kung-Fu</em> was published by Konami for the MSX; its catalogue number is RC-725 and it is 16 KB. All rights in the game remain with their holders. This is preservation, study and documentation work, and the cartridge image is not distributed.</p></footer></div>
